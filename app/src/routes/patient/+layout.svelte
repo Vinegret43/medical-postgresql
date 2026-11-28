@@ -1,6 +1,5 @@
 <script>
 	import * as Avatar from '#lib/components/ui/avatar';
-	import { Badge } from '#lib/components/ui/badge';
 	import { Button } from '#lib/components/ui/button';
 	import HeartPulseIcon from '@lucide/svelte/icons/heart-pulse';
 	import HouseIcon from '@lucide/svelte/icons/house';

@@ -16,7 +16,6 @@
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
-	import PencilIcon from '@lucide/svelte/icons/pencil';
 	import PillIcon from '@lucide/svelte/icons/pill';
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import ShieldAlertIcon from '@lucide/svelte/icons/shield-alert';

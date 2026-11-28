@@ -8,7 +8,7 @@
 	import TotpCard from '#lib/components/admin/TotpCard.svelte';
 	import { Badge } from '#lib/components/ui/badge';
 	import { Button } from '#lib/components/ui/button';
-	import { formatDate, formatDateTime } from '#lib/format.js';
+	import { formatDateTime } from '#lib/format.js';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import ClipboardListIcon from '@lucide/svelte/icons/clipboard-list';
 	import ShieldAlertIcon from '@lucide/svelte/icons/shield-alert';
