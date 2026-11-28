@@ -711,3 +711,6 @@ EXECUTE FUNCTION validate_phone('admin_phone_lfv21');
 
 CREATE INDEX idx_proc_pat_oms ON proc_lfv21 (pat_oms_lfv21);
 CREATE INDEX idx_proc_doc_license ON proc_lfv21 (doc_license_lfv21);
+CREATE INDEX idx_proc_admin_login ON proc_lfv21 (admin_login_lfv21);
+CREATE INDEX idx_appl_proc_id ON appl_lfv21 (proc_id_lfv21);
+CREATE INDEX idx_appl_meds_id ON appl_lfv21 (proc_meds_id_lfv21);
