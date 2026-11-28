@@ -674,22 +674,17 @@ BEFORE UPDATE ON proc_lfv21
 FOR EACH ROW
 EXECUTE FUNCTION set_proc_edit_timestamp();
 
+CREATE EXTENSION plperl;
+
 CREATE FUNCTION validate_phone()
 RETURNS trigger
-LANGUAGE plpgsql AS $$
-DECLARE
-    v_phone text;
-BEGIN
-    v_phone := to_jsonb(NEW) ->> TG_ARGV[0];
-
-    -- Канонический формат: +7 и ровно 10 цифр, например +79991234567.
-    IF v_phone IS NULL OR v_phone !~ '^\+7[0-9]{10}$' THEN
-        RAISE EXCEPTION 'invalid phone format: %. Expected +7XXXXXXXXXX', v_phone
-            USING ERRCODE = '23514';
-    END IF;
-
-    RETURN NEW;
-END;
+LANGUAGE plperl AS $$
+    $row = $_TD->{args}[0];
+    $phone = $_TD->{new}{$row};
+    if ($phone !~ /^\+7[0-9]{10}$/) {
+        elog(ERROR, sprintf('invalid phone format: %s. Expected +7XXXXXXXXXX', $phone));
+    }
+    return;
 $$;
 
 CREATE TRIGGER pat_phone_check
