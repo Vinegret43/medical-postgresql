@@ -39,7 +39,7 @@
 				Изменение замечаний и назначений процедуры. Пациент и врач не меняются.
 			</Card.Description>
 			<Card.Action>
-				<Badge variant="secondary">Всего: {procedures.length}</Badge>
+				<Badge variant="secondary">Всего: {data.total}</Badge>
 			</Card.Action>
 		</Card.Header>
 		<Card.Content>

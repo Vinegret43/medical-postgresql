@@ -51,7 +51,7 @@
 			<Card.Title>Процедуры</Card.Title>
 			<Card.Description>Все процедуры, записанные для этого пациента.</Card.Description>
 			<Card.Action>
-				<Badge variant="secondary">Всего: {procedures.length}</Badge>
+				<Badge variant="secondary">Всего: {data.total}</Badge>
 			</Card.Action>
 		</Card.Header>
 		<Card.Content>

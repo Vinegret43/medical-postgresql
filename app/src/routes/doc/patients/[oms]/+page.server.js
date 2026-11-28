@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { requireRole } from '#lib/server/auth.js';
 import { getPatient, getPatientProcedures } from '#lib/server/doc.js';
+import { countProcedures } from '#lib/server/procedures.js';
 
 export async function load(event) {
 	requireRole('doctor', event);
@@ -11,5 +12,10 @@ export async function load(event) {
 	const patient = await getPatient(oms);
 	if (!patient) error(404, 'Пациент не найден');
 
-	return { patient, procedures: await getPatientProcedures(oms) };
+	const [procedures, total] = await Promise.all([
+		getPatientProcedures(oms),
+		countProcedures({ oms })
+	]);
+
+	return { patient, procedures, total };
 }

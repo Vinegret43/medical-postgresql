@@ -22,7 +22,6 @@ CREATE TABLE auth_users (
     UNIQUE (role, subject_id)
 );
 
--- Deliberately minimal: a token maps to a user, nothing else.
 CREATE TABLE sessions (
     token varchar(64) PRIMARY KEY,
     user_id uuid NOT NULL REFERENCES auth_users(id) ON DELETE CASCADE

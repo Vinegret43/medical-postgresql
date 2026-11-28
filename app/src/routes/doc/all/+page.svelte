@@ -20,7 +20,7 @@
 		<Card.Title>Все процедуры</Card.Title>
 		<Card.Description>Все процедуры, записанные в сервисе.</Card.Description>
 		<Card.Action>
-			<Badge variant="secondary">Всего: {procedures.length}</Badge>
+			<Badge variant="secondary">Всего: {data.total}</Badge>
 		</Card.Action>
 	</Card.Header>
 	<Card.Content>

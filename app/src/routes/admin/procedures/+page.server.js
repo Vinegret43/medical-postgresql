@@ -1,10 +1,13 @@
 import { fail } from '@sveltejs/kit';
 import { requireRole } from '#lib/server/auth.js';
 import { AdminError, deleteProcedure, getAllProcedures, isValidBigIntString } from '#lib/server/admin.js';
+import { countProcedures } from '#lib/server/procedures.js';
 
 export async function load(event) {
 	requireRole('admin', event);
-	return { procedures: await getAllProcedures() };
+	const [procedures, total] = await Promise.all([getAllProcedures(), countProcedures()]);
+
+	return { procedures, total };
 }
 
 export const actions = {

@@ -13,6 +13,7 @@ import {
 	regenerateTotpSecret,
 	updateDoctor
 } from '#lib/server/admin.js';
+import { countProcedures } from '#lib/server/procedures.js';
 
 const FIELDS = new Set(['fullname', 'birthdate', 'phone']);
 
@@ -38,11 +39,13 @@ export async function load(event) {
 		const doctor = await getDoctor(license);
 		if (!doctor) error(404, 'Врач не найден');
 
-		return {
-			doctor,
-			procedures: await getDoctorProcedures(license),
-			totp: await getTotpHandoff('doctor', license)
-		};
+		const [procedures, total, totp] = await Promise.all([
+			getDoctorProcedures(license),
+			countProcedures({ license }),
+			getTotpHandoff('doctor', license)
+		]);
+
+		return { doctor, procedures, total, totp };
 	} catch (err) {
 		if (isNotFound(err)) error(404, 'Врач не найден');
 		throw err;

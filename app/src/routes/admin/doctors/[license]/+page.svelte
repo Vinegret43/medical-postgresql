@@ -97,7 +97,7 @@
 			<Card.Title>Процедуры</Card.Title>
 			<Card.Description>Все процедуры, записанные этим врачом.</Card.Description>
 			<Card.Action>
-				<Badge variant="secondary">Всего: {procedures.length}</Badge>
+				<Badge variant="secondary">Всего: {data.total}</Badge>
 			</Card.Action>
 		</Card.Header>
 		<Card.Content>

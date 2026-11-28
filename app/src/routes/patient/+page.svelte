@@ -22,7 +22,7 @@
 			История ваших посещений. Откройте процедуру, чтобы увидеть применённые препараты.
 		</Card.Description>
 		<Card.Action>
-			<Badge variant="secondary">Всего: {procedures.length}</Badge>
+			<Badge variant="secondary">Всего: {data.total}</Badge>
 		</Card.Action>
 	</Card.Header>
 	<Card.Content>

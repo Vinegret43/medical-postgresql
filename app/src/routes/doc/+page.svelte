@@ -20,7 +20,7 @@
 		<Card.Title>Мои процедуры</Card.Title>
 		<Card.Description>Процедуры, записанные под вашей лицензией.</Card.Description>
 		<Card.Action>
-			<Badge variant="secondary">Всего: {procedures.length}</Badge>
+			<Badge variant="secondary">Всего: {data.total}</Badge>
 		</Card.Action>
 	</Card.Header>
 	<Card.Content>
