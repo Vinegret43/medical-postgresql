@@ -1,11 +1,3 @@
--- Authentication tables for the medical services app.
--- Run after create_db.sql:
---     psql -U postgres -f create_auth.sql
---
--- Demo credentials:
---     admin   / admin123                        (scrypt hash stored below)
---     doctor  / 1000000001 + TOTP JBSWY3DPEHPK3PXP
---     patient / 2000000001 + TOTP GEZDGNBVGY3TQOJQ
 -- Print a current TOTP code with:
 --     node app/scripts/auth-tools.mjs totp JBSWY3DPEHPK3PXP
 
