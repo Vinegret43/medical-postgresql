@@ -328,7 +328,7 @@ export async function deleteDoctor(license) {
 
 export async function getMedications() {
 	const { rows } = await query(
-		`SELECT id, name, method FROM get_medications()`,
+		`SELECT id, name, method FROM v_meds`,
 		[],
 		'Не удалось загрузить препараты.'
 	);

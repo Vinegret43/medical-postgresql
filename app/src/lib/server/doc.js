@@ -119,7 +119,7 @@ export async function getProcedureMedications(procId) {
 }
 
 export async function getMedications() {
-	const { rows } = await pool.query(`SELECT id, name, method FROM get_medications()`);
+	const { rows } = await pool.query(`SELECT id, name, method FROM v_meds`);
 	return rows;
 }
 

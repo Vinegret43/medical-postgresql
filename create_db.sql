@@ -216,7 +216,8 @@ SELECT
     m.proc_meds_id_lfv21 AS id,
     m.proc_meds_name_lfv21 AS name,
     m.proc_meds_method_lfv21 AS method
-FROM meds_lfv21 AS m;
+FROM meds_lfv21 AS m
+ORDER BY name, method, id;
 
 CREATE VIEW v_procs AS
 SELECT
@@ -302,18 +303,6 @@ LANGUAGE sql STABLE AS $$
        OR v.fullname ILIKE '%' || p_query || '%'
     ORDER BY v.fullname, v.license
     LIMIT 200;
-$$;
-
-CREATE FUNCTION get_medications()
-RETURNS TABLE (
-    id uuid,
-    name varchar(50),
-    method varchar(30)
-)
-LANGUAGE sql STABLE AS $$
-    SELECT v.id, v.name, v.method
-    FROM v_meds AS v
-    ORDER BY v.name, v.method, v.id;
 $$;
 
 CREATE FUNCTION get_medication(p_id uuid)
@@ -675,7 +664,6 @@ FOR EACH ROW
 EXECUTE FUNCTION set_proc_edit_timestamp();
 
 CREATE EXTENSION plperl;
-
 CREATE FUNCTION validate_phone()
 RETURNS trigger
 LANGUAGE plperl AS $$
