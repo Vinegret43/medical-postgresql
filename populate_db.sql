@@ -35,7 +35,6 @@ BEGIN
     CALL admin_create_medication('a4b5c6d7-8e9f-4a1b-8c2d-3e4f5a6b7c89'::uuid, 'Гидрокортизон', 'наружно');
     CALL admin_create_medication('b6c7d8e9-0f1a-4b2c-8d3e-4f5a6b7c8d90'::uuid, 'Витамин D3', 'внутрь');
 
-    -- Existing patient: the original three procedures stay untouched.
     CALL doc_create_proc(
         p_oms => 2000000001,
         p_license => 1000000001,
